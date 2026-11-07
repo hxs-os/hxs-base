@@ -12,7 +12,6 @@ root="${XPT_ROOT:-}"
     echo "XPT_ROOT is not a directory: ${root}" >&2
     exit 1
 }
-tmp="${root}/etc/shells.new"
 
 tmp="${root}/etc/shells.new"
 

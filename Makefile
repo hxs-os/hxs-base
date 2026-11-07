@@ -7,6 +7,8 @@ sysconfdir ?= $(prefix)/etc
 datarootdir ?= $(prefix)/share
 libdir ?= $(prefix)/lib
 
+DISTDIR = hxs-base-$(shell cat VERSION)
+DISTFILE = $(DISTDIR).tar.gz
 install:
 	$(MKFHS) "$(DESTDIR)"
 	$(INSTALL) -Dm755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
@@ -32,4 +34,10 @@ install:
 	ln -srf "$(DESTDIR)$(libdir)/os-release" "$(DESTDIR)$(sysconfdir)/os-release"
 	ln -srf ../proc/self/mounts "$(DESTDIR)$(sysconfdir)/mtab"
 
-.PHONY: all install
+dist:
+	mkdir "$(DISTDIR)"
+	cp -r src/ README.md VERSION Makefile LICENSE "$(DISTDIR)"
+	tar czf "$(DISTFILE)" "$(DISTDIR)"
+	$(RM) -r "$(DISTDIR)"
+
+.PHONY: all install dist
