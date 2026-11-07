@@ -1,0 +1,38 @@
+#!/bin/sh
+
+set -e
+trap 'rm -f "${tmp}"' EXIT
+
+# xpt: shells trigger
+# refreshes /etc/shells
+# reads all files in /usr/share/shells.d and writes to /etc/shells
+
+root="${XPT_ROOT:-}"
+[ -z "${root}" ] || [ -d "${root}" ] || {
+    echo "XPT_ROOT is not a directory: ${root}" >&2
+    exit 1
+}
+tmp="${root}/etc/shells.new"
+
+tmp="${root}/etc/shells.new"
+
+for f in "${root}"/usr/share/shells.d/*; do
+    [ -f "${f}" ] || continue
+    cat "${f}"
+    echo
+done 2>/dev/null | while read -r line; do
+    case "${line}" in
+    '' | '#'*) continue ;;
+    esac
+    if [ -f "${root}${line}" ] && [ -x "${root}${line}" ]; then
+        echo "${line}"
+    fi
+done | sort -u >"${tmp}"
+
+[ -s "${tmp}" ] || {
+    echo "no shells found, keeping old /etc/shells" >&2
+    exit 1
+}
+
+chmod 644 "${tmp}"
+mv -f "${tmp}" "${root}/etc/shells"

@@ -1,0 +1,13 @@
+# /etc/profile
+
+export PATH="/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin"
+
+HOSTNAME=$(hostname)
+export PS1='$USER@$HOSTNAME:$PWD$ '
+export PS2='$USER@$HOSTNAME:$PWD> '
+
+umask 022
+
+for f in /etc/profile.d/*.sh; do [ -r "$f" ] && . "$f"; done
+
+unset f

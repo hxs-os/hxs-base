@@ -1,0 +1,2 @@
+# view fstab(5) from util-linux for further information on the /etc/fstab file
+# fs mp fstype mntops dump pass
