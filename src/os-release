@@ -1,6 +1,6 @@
-NAME="Humboldt HxS/Linux"
+NAME="HxS"
 ID=hxs
-PRETTY_NAME="Humboldt HxS/Linux 26a1 'Roses'"
-VERSION=26a1
-VERSION_ID=26a1
+PRETTY_NAME="HxS 26a2 'Roses'"
+VERSION=26a2
+VERSION_ID=26a2
 RELEASE_TYPE="development"
