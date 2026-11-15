@@ -2,37 +2,71 @@ SHELL = /bin/sh
 INSTALL ?= install
 MKFHS ?= mkfhs
 
+DESTDIR ?=
 prefix ?= /usr/local
 sysconfdir ?= $(prefix)/etc
 datarootdir ?= $(prefix)/share
+licensesdir ?= $(datarootdir)/licenses
 libdir ?= $(prefix)/lib
 
 DISTDIR = hxs-base-$(shell cat VERSION)
 DISTFILE = $(DISTDIR).tar.gz
+
+all:
+	@echo "run 'make install' to install hxs-base"
+
 install:
 	$(MKFHS) "$(DESTDIR)"
-	$(INSTALL) -Dm755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
-	$(INSTALL) -Dm644 src/securetty "$(DESTDIR)$(sysconfdir)/securetty"
-	$(INSTALL) -Dm644 src/hxs-release "$(DESTDIR)$(libdir)/hxs-release"
-	$(INSTALL) -Dm644 src/lsb-release "$(DESTDIR)$(libdir)/lsb-release"
-	$(INSTALL) -Dm644 src/os-release "$(DESTDIR)$(libdir)/os-release"
-	$(INSTALL) -Dm644 src/profile "$(DESTDIR)$(sysconfdir)/profile"
-	$(INSTALL) -Dm644 src/gshadow "$(DESTDIR)$(sysconfdir)/gshadow"
-	$(INSTALL) -Dm640 src/passwd "$(DESTDIR)$(sysconfdir)/passwd"
-	$(INSTALL) -Dm640 src/shadow "$(DESTDIR)$(sysconfdir)/shadow"
-	$(INSTALL) -Dm644 src/shells "$(DESTDIR)$(sysconfdir)/shells"
-	$(INSTALL) -Dm644 src/subuid "$(DESTDIR)$(sysconfdir)/subuid"
-	$(INSTALL) -Dm644 src/subgid "$(DESTDIR)$(sysconfdir)/subgid"
-	$(INSTALL) -Dm644 src/fstab "$(DESTDIR)$(sysconfdir)/fstab"
-	$(INSTALL) -Dm644 src/group "$(DESTDIR)$(sysconfdir)/group"
-	$(INSTALL) -Dm644 src/issue "$(DESTDIR)$(sysconfdir)/issue"
-	$(INSTALL) -Dm644 src/hosts "$(DESTDIR)$(sysconfdir)/hosts"
-	$(INSTALL) -Dm644 src/motd "$(DESTDIR)$(sysconfdir)/motd"
+	mkdir -p "$(DESTDIR)$(datarootdir)/xpt/triggers"
 
-	ln -srf "$(DESTDIR)$(libdir)/hxs-release" "$(DESTDIR)$(sysconfdir)/hxs-release"
-	ln -srf "$(DESTDIR)$(libdir)/lsb-release" "$(DESTDIR)$(sysconfdir)/lsb-release"
-	ln -srf "$(DESTDIR)$(libdir)/os-release" "$(DESTDIR)$(sysconfdir)/os-release"
-	ln -srf ../proc/self/mounts "$(DESTDIR)$(sysconfdir)/mtab"
+	$(INSTALL) -m755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
+
+	$(INSTALL) -m644 src/securetty "$(DESTDIR)$(sysconfdir)/securetty"
+	$(INSTALL) -m644 src/hxs-release "$(DESTDIR)$(libdir)/hxs-release"
+	$(INSTALL) -m644 src/lsb-release "$(DESTDIR)$(libdir)/lsb-release"
+	$(INSTALL) -m644 src/os-release "$(DESTDIR)$(libdir)/os-release"
+	$(INSTALL) -m644 src/profile "$(DESTDIR)$(sysconfdir)/profile"
+	$(INSTALL) -m644 src/gshadow "$(DESTDIR)$(sysconfdir)/gshadow"
+	$(INSTALL) -m640 src/passwd "$(DESTDIR)$(sysconfdir)/passwd"
+	$(INSTALL) -m640 src/shadow "$(DESTDIR)$(sysconfdir)/shadow"
+	$(INSTALL) -m644 src/shells "$(DESTDIR)$(sysconfdir)/shells"
+	$(INSTALL) -m644 src/subuid "$(DESTDIR)$(sysconfdir)/subuid"
+	$(INSTALL) -m644 src/subgid "$(DESTDIR)$(sysconfdir)/subgid"
+	$(INSTALL) -m644 src/fstab "$(DESTDIR)$(sysconfdir)/fstab"
+	$(INSTALL) -m644 src/group "$(DESTDIR)$(sysconfdir)/group"
+	$(INSTALL) -m644 src/issue "$(DESTDIR)$(sysconfdir)/issue"
+	$(INSTALL) -m644 src/hosts "$(DESTDIR)$(sysconfdir)/hosts"
+	$(INSTALL) -m644 src/motd "$(DESTDIR)$(sysconfdir)/motd"
+
+	$(INSTALL) -m644 src/licenses/0BSD "$(DESTDIR)$(licensesdir)/0BSD"
+	$(INSTALL) -m644 src/licenses/BSD-2-Clause "$(DESTDIR)$(licensesdir)/BSD-2-Clause"
+	$(INSTALL) -m644 src/licenses/BSD-3-Clause "$(DESTDIR)$(licensesdir)/BSD-3-Clause"
+	$(INSTALL) -m644 src/licenses/BSD-4-Clause "$(DESTDIR)$(licensesdir)/BSD-4-Clause"
+	$(INSTALL) -m644 src/licenses/ISC "$(DESTDIR)$(licensesdir)/ISC"
+	$(INSTALL) -m644 src/licenses/MIT "$(DESTDIR)$(licensesdir)/MIT"
+	$(INSTALL) -m644 src/licenses/GPL-3.0-only "$(DESTDIR)$(licensesdir)/GPL-3.0-only"
+	$(INSTALL) -m644 src/licenses/GPL-3.0-or-later "$(DESTDIR)$(licensesdir)/GPL-3.0-or-later"
+	$(INSTALL) -m644 src/licenses/GPL-2.0-only "$(DESTDIR)$(licensesdir)/GPL-2.0-only"
+	$(INSTALL) -m644 src/licenses/GPL-2.0-or-later "$(DESTDIR)$(licensesdir)/GPL-2.0-or-later"
+	$(INSTALL) -m644 src/licenses/GPL-1.0-only "$(DESTDIR)$(licensesdir)/GPL-1.0-only"
+	$(INSTALL) -m644 src/licenses/GPL-1.0-or-later "$(DESTDIR)$(licensesdir)/GPL-1.0-or-later"
+	$(INSTALL) -m644 src/licenses/LGPL-2.1-only "$(DESTDIR)$(licensesdir)/LGPL-2.1-only"
+	$(INSTALL) -m644 src/licenses/LGPL-2.1-or-later "$(DESTDIR)$(licensesdir)/LGPL-2.1-or-later"
+	$(INSTALL) -m644 src/licenses/LGPL-3.0-only "$(DESTDIR)$(licensesdir)/LGPL-3.0-only"
+	$(INSTALL) -m644 src/licenses/LGPL-3.0-or-later "$(DESTDIR)$(licensesdir)/LGPL-3.0-or-later"
+	$(INSTALL) -m644 src/licenses/AGPL-3.0-only "$(DESTDIR)$(licensesdir)/AGPL-3.0-only"
+	$(INSTALL) -m644 src/licenses/AGPL-3.0-or-later "$(DESTDIR)$(licensesdir)/AGPL-3.0-or-later"
+	$(INSTALL) -m644 src/licenses/MPL-2.0 "$(DESTDIR)$(licensesdir)/MPL-2.0"
+	$(INSTALL) -m644 src/licenses/Apache-2.0 "$(DESTDIR)$(licensesdir)/Apache-2.0"
+	$(INSTALL) -m644 src/licenses/Unlicense "$(DESTDIR)$(licensesdir)/Unlicense"
+
+	$(INSTALL) -d -m644 "$(DESTDIR)$(licensesdir)/hxs-base"
+	$(INSTALL) -m644 LICENSE "$(DESTDIR)$(licensesdir)/hxs-base/LICENSE"
+
+	ln -sf "$(libdir)/hxs-release" "$(DESTDIR)$(sysconfdir)/hxs-release"
+	ln -sf "$(libdir)/lsb-release" "$(DESTDIR)$(sysconfdir)/lsb-release"
+	ln -sf "$(libdir)/os-release" "$(DESTDIR)$(sysconfdir)/os-release"
+	ln -sf /proc/self/mounts "$(DESTDIR)$(sysconfdir)/mtab"
 
 dist:
 	mkdir "$(DISTDIR)"

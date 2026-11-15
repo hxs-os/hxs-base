@@ -4,7 +4,7 @@ files required to identify an HxS system.
 
 ## HxS version
 
-this hxs-base targets HxS release `26a2`.
+this hxs-base targets HxS release `26a3`.
 
 ## xpt triggers
 
