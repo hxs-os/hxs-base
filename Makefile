@@ -17,7 +17,7 @@ all:
 
 install:
 	$(MKFHS) "$(DESTDIR)"
-	mkdir -p "$(DESTDIR)$(datarootdir)/xpt/triggers"
+	mkdir -p "$(DESTDIR)$(datarootdir)/xpt/triggers" "$(DESTDIR)$(licensesdir)/hxs-base"
 
 	$(INSTALL) -m755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
 
@@ -60,7 +60,6 @@ install:
 	$(INSTALL) -m644 src/licenses/Apache-2.0 "$(DESTDIR)$(licensesdir)/Apache-2.0"
 	$(INSTALL) -m644 src/licenses/Unlicense "$(DESTDIR)$(licensesdir)/Unlicense"
 
-	$(INSTALL) -d -m644 "$(DESTDIR)$(licensesdir)/hxs-base"
 	$(INSTALL) -m644 LICENSE "$(DESTDIR)$(licensesdir)/hxs-base/LICENSE"
 
 	ln -sf "$(libdir)/hxs-release" "$(DESTDIR)$(sysconfdir)/hxs-release"
