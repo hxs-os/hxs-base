@@ -14,4 +14,4 @@ hxs-base provides the following xpt triggers:
 
 ## license
 
-BSD-3-Clause, see [LICENSE](LICENSE)
+BSD-3-Clause, see [LICENSE](./LICENSE)
