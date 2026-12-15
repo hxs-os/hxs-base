@@ -22,9 +22,12 @@ install:
 	$(INSTALL) -m755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
 
 	$(INSTALL) -m755 src/skel/.profile "$(DESTDIR)$(sysconfdir)/skel/.profile"
+	$(INSTALL) -m755 src/skel/.bashrc "$(DESTDIR)$(sysconfdir)/skel/.bashrc"
+
 	$(INSTALL) -m644 src/securetty "$(DESTDIR)$(sysconfdir)/securetty"
 	$(INSTALL) -m644 src/hxs-release "$(DESTDIR)$(libdir)/hxs-release"
 	$(INSTALL) -m644 src/lsb-release "$(DESTDIR)$(libdir)/lsb-release"
+	$(INSTALL) -m644 src/issue.net "$(DESTDIR)$(sysconfdir)/issue.net"
 	$(INSTALL) -m644 src/os-release "$(DESTDIR)$(libdir)/os-release"
 	$(INSTALL) -m644 src/profile "$(DESTDIR)$(sysconfdir)/profile"
 	$(INSTALL) -m640 src/gshadow "$(DESTDIR)$(sysconfdir)/gshadow"
