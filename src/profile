@@ -1,13 +1,28 @@
 # /etc/profile
 
+#shellcheck disable=SC2174
+#shellcheck disable=SC1090
+
+# path
 export PATH="/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin"
 
+# hostname
 HOSTNAME=$(hostname)
 export PS1='$USER@$HOSTNAME:$PWD$ '
 export PS2='$USER@$HOSTNAME:$PWD> '
 
+# defaults
 umask 022
 
-for f in /etc/profile.d/*.sh; do [ -r "$f" ] && . "$f"; done
+for f in /etc/profile.d/*.sh; do
+    [ -r "$f" ] && . "$f"
+done
 
 unset f
+
+[ -z "$XDG_RUNTIME_DIR" ] && {
+    XDG_RUNTIME_DIR="/run/user/$(id -u)"
+    mkdir -m 0700 -p "$XDG_RUNTIME_DIR"
+}
+
+export XDG_RUNTIME_DIR
