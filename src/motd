@@ -1,8 +1,7 @@
-This is \S{PRETTY_NAME}.
-
 The HxS Handbook contains detailed instructions on the system's
 administration, usage and installation:
 
     https://handbook.hxs.juanvel400.com
 
-This message can be changed by editing /etc/motd.
+The HxS Operating System comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.

@@ -1,11 +1,16 @@
 root:x:0:
 tty:x:5:
 disk:x:6:
+lp:x:7:
 wheel:x:10:
 uucp:x:14:
 kmem:x:9:
 audio:x:11:
 cdrom:x:12:
 video:x:13:
-input:x:97:
+dialout:x:20:
 kvm:x:78:
+sgx:x:80:
+render:x:81:
+clock:x:82:
+input:x:97:

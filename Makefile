@@ -17,7 +17,10 @@ all:
 
 install:
 	$(MKFHS) "$(DESTDIR)"
-	mkdir -p "$(DESTDIR)$(datarootdir)/xpt/triggers" "$(DESTDIR)$(licensesdir)/hxs-base"
+	mkdir -p "$(DESTDIR)$(datarootdir)/xpt/triggers" "$(DESTDIR)$(licensesdir)/hxs-base" \
+		"$(DESTDIR)$(datarootdir)/pixmaps"
+
+	$(INSTALL) -m644 src/logos/hxs-logo.png src/logos/hxs-logo.svg "$(DESTDIR)$(datarootdir)/pixmaps"
 
 	$(INSTALL) -m755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
 
