@@ -20,7 +20,8 @@ install:
 	mkdir -p "$(DESTDIR)$(datarootdir)/xpt/triggers" "$(DESTDIR)$(licensesdir)/hxs-base" \
 		"$(DESTDIR)$(datarootdir)/pixmaps"
 
-	$(INSTALL) -m644 src/logos/hxs-logo.png src/logos/hxs-logo.svg "$(DESTDIR)$(datarootdir)/pixmaps"
+	$(INSTALL) -m644 src/logos/hxs-logo.png src/logos/hxs-logo.svg \
+	    src/logos/hxs-logo-text.svg src/logos/hxs-logo-text-dark.svg "$(DESTDIR)$(datarootdir)/pixmaps"
 
 	$(INSTALL) -m755 src/shells-trigger "$(DESTDIR)$(datarootdir)/xpt/triggers/shells"
 
@@ -60,6 +61,8 @@ install:
 	$(INSTALL) -m644 src/licenses/BSD-2-Clause "$(DESTDIR)$(licensesdir)/BSD-2-Clause"
 	$(INSTALL) -m644 src/licenses/BSD-3-Clause "$(DESTDIR)$(licensesdir)/BSD-3-Clause"
 	$(INSTALL) -m644 src/licenses/BSD-4-Clause "$(DESTDIR)$(licensesdir)/BSD-4-Clause"
+	$(INSTALL) -m644 src/licenses/Artistic-1.0 "$(DESTDIR)$(licensesdir)/Artistic-1.0"
+	$(INSTALL) -m644 src/licenses/Artistic-2.0 "$(DESTDIR)$(licensesdir)/Artistic-2.0"
 	$(INSTALL) -m644 src/licenses/Apache-2.0 "$(DESTDIR)$(licensesdir)/Apache-2.0"
 	$(INSTALL) -m644 src/licenses/Unlicense "$(DESTDIR)$(licensesdir)/Unlicense"
 	$(INSTALL) -m644 src/licenses/MPL-2.0 "$(DESTDIR)$(licensesdir)/MPL-2.0"
