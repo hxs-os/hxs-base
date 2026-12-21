@@ -1,6 +1,6 @@
 # hxs-base
 
-The base filesystem hierarchy and files of an HxS system.
+The base filesystem hierarchy and configuration files for an Linux HxS system.
 
 a filesystem tree is also created by using the `mkfhs(1)` utility, provided by [`xpt`](https://sr.ht/~juanvel400/xpt).
 
