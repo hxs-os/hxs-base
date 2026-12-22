@@ -12,7 +12,7 @@ make install
 
 ## HxS version
 
-this hxs-base targets HxS release `26a4`.
+this hxs-base targets HxS release `26a5`.
 
 ## xpt triggers
 
